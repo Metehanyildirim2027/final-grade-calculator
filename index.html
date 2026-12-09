@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Grade Needed Calculator | Free Student Tool</title>
+  <style>
+    :root {
+      --bg: #0f0e0a;
+      --card: #1a1811;
+      --input-bg: #262217;
+      --border: #3d351e;
+      --yellow: #facc15;
+      --yellow-hover: #eab308;
+      --yellow-glow: rgba(250, 204, 21, 0.25);
+      --text: #fefce8;
+      --muted: #a8a29e;
+      --success: #4ade80;
+      --warning: #fb923c;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #27210d 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--yellow);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--yellow);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+    .group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e7e5e4;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px var(--yellow-glow);
+    }
+
+    .presets {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid var(--border);
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-main {
+      width: 100%;
+      background: var(--yellow);
+      color: #141105;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      margin-top: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--yellow-glow);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-main:active {
+      transform: scale(0.98);
+      background: var(--yellow-hover);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      background: #221e12;
+      border: 1px solid var(--yellow);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .score-value {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--yellow);
+      margin: 4px 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-desc {
+      font-size: 13.5px;
+      color: #d6d3d1;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Free Student Tool</span>
+    <h1>Final Grade Needed Calculator</h1>
+    <p class="subtitle">Find out the exact score you need on your final exam to hit your target grade.</p>
+
+    <div class="group">
+      <label for="currentGrade">Current Grade (%)</label>
+      <input type="number" id="currentGrade" placeholder="e.g. 82" step="0.1" min="0" max="100" />
+    </div>
+
+    <div class="group">
+      <label for="targetGrade">Target Course Grade (%)</label>
+      <input type="number" id="targetGrade" placeholder="e.g. 90" step="0.1" min="0" max="100" />
+      <div class="presets">
+        <button type="button" class="preset-btn" onclick="setTarget(70)">C (70%)</button>
+        <button type="button" class="preset-btn" onclick="setTarget(80)">B (80%)</button>
+        <button type="button" class="preset-btn" onclick="setTarget(90)">A (90%)</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <label for="finalWeight">Final Exam Weight (%)</label>
+      <input type="number" id="finalWeight" placeholder="e.g. 30" step="0.1" min="1" max="100" />
+    </div>
+
+    <button type="button" class="btn-main" onclick="calculateFinal()">Calculate Needed Score</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="status-pill" id="statusPill">RESULT</div>
+      <div class="score-value" id="scoreValue">0%</div>
+      <p class="result-desc" id="resultDesc"></p>
+      <button type="button" class="btn-copy" id="copyBtn" onclick="copyResult()">Copy Result</button>
+    </div>
+  </div>
+  <script>
+    let lastSummaryText = "";
+
+    function setTarget(val) {
+      document.getElementById("targetGrade").value = val;
+    }
+
+    function calculateFinal() {
+      const current = parseFloat(document.getElementById("currentGrade").value);
+      const target = parseFloat(document.getElementById("targetGrade").value);
+      const weight = parseFloat(document.getElementById("finalWeight").value);
+
+      if (isNaN(current) || isNaN(target) || isNaN(weight) || weight <= 0 || weight > 100) {
+        alert("Please enter valid numbers (Final weight must be between 1 and 100).");
+        return;
+      }
+
+      const w = weight / 100;
+      const needed = (target - current * (1 - w)) / w;
+      const rounded = needed.toFixed(1);
+
+      const box = document.getElementById("resultBox");
+      const pill = document.getElementById("statusPill");
+      const scoreEl = document.getElementById("scoreValue");
+      const descEl = document.getElementById("resultDesc");
+
+      box.style.display = "block";
+
+      if (needed <= 0) {
+        scoreEl.textContent = "0%";
+        scoreEl.style.color = "#4ade80";
+        pill.textContent = "LOCKED IN";
+        pill.style.background = "rgba(74, 222, 128, 0.16)";
+        pill.style.color = "#4ade80";
+        descEl.textContent = `Even with 0% on the final, you already hit your ${target}% target grade!`;
+        lastSummaryText = `Final Grade Needed: 0% (Target ${target}% already secured!)`;
+      } else if (needed <= 75) {
+        scoreEl.textContent = `${rounded}%`;
+        scoreEl.style.color = "#facc15";
+        pill.textContent = "ACHIEVABLE";
+        pill.style.background = "rgba(250, 204, 21, 0.16)";
+        pill.style.color = "#facc15";
+        descEl.textContent = `You need ${rounded}% on the final exam to finish with ${target}% overall.`;
+        lastSummaryText = `Final Grade Needed: ${rounded}% on final (Weight ${weight}%) to get ${target}%`;
+      } else if (needed <= 100) {
+        scoreEl.textContent = `${rounded}%`;
+        scoreEl.style.color = "#fb923c";
+        pill.textContent = "CLUTCH MODE";
+        pill.style.background = "rgba(251, 146, 60, 0.18)";
+        pill.style.color = "#fb923c";
+        descEl.textContent = `High stakes! You need ${rounded}% on the final to reach ${target}%.`;
+        lastSummaryText = `Clutch Mode: Need ${rounded}% on final to hit ${target}%`;
+      } else {
+        scoreEl.textContent = `${rounded}%`;
+        scoreEl.style.color = "#f87171";
+        pill.textContent = "IMPOSSIBLE ON PAPER";
+        pill.style.background = "rgba(248, 113, 113, 0.18)";
+        pill.style.color = "#f87171";
+        descEl.textContent = `Even a 100% final gives max ${((current * (1 - w)) + (100 * w)).toFixed(1)}%. Try adjusting your target.`;
+        lastSummaryText = `Max possible with 100% final is ${((current * (1 - w)) + (100 * w)).toFixed(1)}% (Needed ${rounded}%)`;
+      }
+
+      document.getElementById("copyBtn").textContent = "Copy Result";
+    }
+
+    function copyResult() {
+      if (!lastSummaryText) return;
+      navigator.clipboard.writeText(lastSummaryText).then(() => {
+        document.getElementById("copyBtn").textContent = "Copied!";
+      }).catch(() => {
+        document.getElementById("copyBtn").textContent = "Copy Result";
+      });
+    }
+  </script>
+</body>
+</html>
